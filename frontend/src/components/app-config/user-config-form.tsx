@@ -1238,6 +1238,34 @@ export const UserConfigForm: React.FC = () => {
               )}
             />
 
+            <OverriddenFormField
+              control={form.control}
+              name="runtime.transactional_execution"
+              render={({ field, override }) => (
+                <div className="flex flex-col gap-y-1">
+                  <FormItem className={formItemClasses}>
+                    <FormLabel className="font-normal">
+                      Transactional Execution
+                    </FormLabel>
+                    <FormControl>
+                      <Checkbox
+                        data-testid="transactional-execution-checkbox"
+                        checked={override.value}
+                        disabled={override.isOverridden}
+                        onCheckedChange={field.onChange}
+                      />
+                    </FormControl>
+                  </FormItem>
+                  <IsOverridden override={override} />
+                  <FormMessage />
+                  <FormDescription>
+                    Automatically rollback mutated variables to their pre-execution state
+                    and cleanly cancel downstream cells when execution fails or is interrupted.
+                  </FormDescription>{" "}
+                </div>
+              )}
+            />
+
             <FormDescription>
               Learn more in the{" "}
               <ExternalLink href="https://docs.marimo.io/guides/reactivity/#configuring-how-marimo-runs-cells">

@@ -38,6 +38,7 @@ from marimo._runtime.executor import (
     Evaluator,
     ExecutionLifecycle,
     StrictLifecycle,
+    TransactionLifecycle,
     resolve_executor,
 )
 from marimo._runtime.executor.executor import _strip_frame
@@ -222,6 +223,16 @@ class Runner:
             lifecycles.append(
                 DebuggerLifecycle(self.debugger if debugger_on else None)
             )
+        runtime_config = (
+            self.user_config.get("runtime", {})
+            if self.user_config is not None
+            else {}
+        )
+        transactional_execution = bool(
+            runtime_config.get("transactional_execution", False)
+        )
+        lifecycles.append(TransactionLifecycle(global_enabled=transactional_execution))
+
         self._evaluator = Evaluator(
             executor=resolve_executor(), lifecycles=lifecycles
         )

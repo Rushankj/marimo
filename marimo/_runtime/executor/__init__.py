@@ -23,6 +23,7 @@ from marimo._runtime.executor.lifecycles import (
 )
 from marimo._runtime.executor.lifecycles.debugger import DebuggerLifecycle
 from marimo._runtime.executor.lifecycles.strict import StrictLifecycle
+from marimo._runtime.executor.lifecycles.transactional import TransactionLifecycle
 
 __all__ = [
     "_EXECUTOR_REGISTRY",
@@ -33,5 +34,6 @@ __all__ = [
     "Executor",
     "Skip",
     "StrictLifecycle",
+    "TransactionLifecycle",
     "resolve_executor",
 ]

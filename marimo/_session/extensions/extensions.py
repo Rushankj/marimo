@@ -424,6 +424,12 @@ class LoggingExtension(EventAwareExtension):
         self.logger.debug("Detaching extensions")
         super().on_detach()
 
+    def on_notification_sent(
+        self, session: Session, notification: KernelMessage
+    ) -> None:
+        if b"Transactional execution rolled back" in notification:
+            self.logger.info("Session %s: Transaction rollback occurred.", session.initialization_id)
+
     async def on_session_created(self, session: Session) -> None:
         self.logger.debug("Session created: %s", session.initialization_id)
 

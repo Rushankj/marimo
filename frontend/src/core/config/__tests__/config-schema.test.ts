@@ -95,6 +95,7 @@ test("default UserConfig - empty", () => {
         "on_cell_change": "autorun",
         "reactive_tests": true,
         "show_tracebacks": false,
+        "transactional_execution": false,
         "watcher_on_save": "lazy",
       },
       "save": {
@@ -169,6 +170,7 @@ test("default UserConfig - one level", () => {
         "on_cell_change": "autorun",
         "reactive_tests": true,
         "show_tracebacks": false,
+        "transactional_execution": false,
         "watcher_on_save": "lazy",
       },
       "save": {

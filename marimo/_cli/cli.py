@@ -437,6 +437,12 @@ class _OptionalValueOption(click.Option):
     type=int,
     help="Seconds to wait before closing a session on websocket disconnect. If None is provided, sessions are not automatically closed.",
 )
+@click.option(
+    "--transactional-execution",
+    is_flag=True,
+    default=False,
+    help="Enable transactional execution (rollback modified variables on cell failure).",
+)
 @click.argument(
     "name",
     required=False,
@@ -467,10 +473,14 @@ def edit(
     asset_url: str | None,
     timeout: float | None,
     session_ttl: int | None,
+    transactional_execution: bool,
     name: str | None,
     args: tuple[str, ...],
 ) -> None:
     from marimo._cli.sandbox import SandboxMode, resolve_sandbox_mode
+
+    if transactional_execution:
+        os.environ["MARIMO_TRANSACTIONAL_EXECUTION"] = "true"
 
     pass_on_stdin = token_password_file == "-"
     # We support unix-style piping, e.g. cat notebook.py | marimo edit
@@ -1114,6 +1124,12 @@ Example:
     type=bool,
     help="Show detailed error tracebacks in a modal when exceptions occur.",
 )
+@click.option(
+    "--transactional-execution",
+    is_flag=True,
+    default=False,
+    help="Enable transactional execution (rollback modified variables on cell failure).",
+)
 @click.pass_context
 @click.argument(
     "name",
@@ -1144,6 +1160,7 @@ def run(
     asset_url: str | None,
     execute_opengraph_generators: bool,
     show_tracebacks: bool | None,
+    transactional_execution: bool,
     name: str,
     args: tuple[str, ...],
 ) -> None:
@@ -1152,6 +1169,9 @@ def run(
         resolve_sandbox_mode,
         run_in_sandbox,
     )
+
+    if transactional_execution:
+        os.environ["MARIMO_TRANSACTIONAL_EXECUTION"] = "true"
 
     # click consumes `--` as an option terminator and does not pass it
     # through to `args`. `RunCommand` records the raw tail so splitting

@@ -334,6 +334,24 @@ def _broadcast_outputs(
     ctx: PostExecutionHookContext,
     run_result: cell_runner.RunResult,
 ) -> None:
+    if run_result.exception is not None:
+        cell_val = getattr(cell.config, "transactional", None)
+        runtime_config = (
+            ctx.user_config.get("runtime", {})
+            if ctx.user_config is not None
+            else {}
+        )
+        global_enabled = bool(runtime_config.get("transactional_execution", False))
+        enabled = cell_val if cell_val is not None else global_enabled
+        if enabled:
+            CellNotificationUtils.broadcast_console_output(
+                channel=CellChannel.STDERR,
+                mimetype="text/plain",
+                data="⚠️ Cell failed/interrupted. Transactional execution rolled back mutated variables to their pre-execution state.\n",
+                cell_id=cell.cell_id,
+                status=None,
+            )
+
     # TODO: clean this logic up ...
     #
     # Send the output to the frontend

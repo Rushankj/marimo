@@ -191,6 +191,7 @@ class RuntimeConfig(TypedDict):
     default_auto_download: NotRequired[list[ExportType]]
     default_csv_encoding: NotRequired[str]
     show_tracebacks: NotRequired[bool]
+    transactional_execution: NotRequired[bool]
 
 
 @mddoc
@@ -754,6 +755,7 @@ DEFAULT_CONFIG: MarimoConfig = {
         "default_sql_output": "auto",
         "default_csv_encoding": "utf-8",
         "show_tracebacks": False,
+        "transactional_execution": os.getenv("MARIMO_TRANSACTIONAL_EXECUTION", "false").lower() == "true",
     },
     "save": {
         "autosave": "after_delay",

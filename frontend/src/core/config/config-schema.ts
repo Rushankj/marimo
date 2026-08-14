@@ -133,6 +133,7 @@ export const UserConfigSchema = z
           .array(z.enum(AUTO_DOWNLOAD_FORMATS))
           .prefault([]),
         show_tracebacks: z.boolean().prefault(false),
+        transactional_execution: z.boolean().prefault(false),
       })
       .prefault({}),
     display: z
